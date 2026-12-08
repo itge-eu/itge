@@ -6,6 +6,7 @@ import {
 export type SeasonalTheme =
   | "none"
   | "halloween"
+  | "christmas"
 
 export async function getSeasonalTheme(): Promise<SeasonalTheme> {
   const {
@@ -30,8 +31,9 @@ export async function getSeasonalTheme(): Promise<SeasonalTheme> {
     return "none"
   }
 
-  return data?.value === "halloween"
-    ? "halloween"
+  return data?.value === "halloween" ||
+    data?.value === "christmas"
+    ? data.value
     : "none"
 }
 

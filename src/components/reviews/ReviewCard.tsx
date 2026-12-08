@@ -1,3 +1,6 @@
+import { useSeasonalTheme } from "../../context/SeasonalThemeContext"
+import ChristmasSnowCap from "../seasonal/ChristmasSnowCap"
+
 import { Link } from "react-router"
 
 import type {
@@ -36,8 +39,11 @@ function ReviewCard({
         )
       : ""
 
+  const { christmasMode } = useSeasonalTheme()
+  const showSnow = christmasMode && Boolean(review.heroImageUrl)
+
   return (
-    <article className="group relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition duration-200 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg focus-within:border-[var(--accent)]">
+    <article className={`group relative rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition duration-200 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg focus-within:border-[var(--accent)]${showSnow ? "" : " overflow-hidden"}`}>
       <Link
         to={
           reviewUrl
@@ -50,19 +56,22 @@ function ReviewCard({
       "home" ? (
         <>
           {review.heroImageUrl ? (
-            <div className="aspect-[16/10] overflow-hidden bg-[var(--surface-soft)]">
-              <img
-                src={
-                  review.heroImageUrl
-                }
-                alt={`${review.brand} ${review.model}`}
-                loading="lazy"
-                className="h-full w-full object-cover transition duration-300"
-                style={{
-                  objectPosition: `${review.heroPositionX}% ${review.heroPositionY}%`,
-                  transform: `scale(${review.heroZoom})`,
-                }}
-              />
+            <div className="aspect-[16/10] relative">
+              <div className="h-full overflow-hidden rounded-t-3xl bg-[var(--surface-soft)]">
+                <img
+                  src={
+                    review.heroImageUrl
+                  }
+                  alt={`${review.brand} ${review.model}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-300"
+                  style={{
+                    objectPosition: `${review.heroPositionX}% ${review.heroPositionY}%`,
+                    transform: `scale(${review.heroZoom})`,
+                  }}
+                />
+              </div>
+              {showSnow && <ChristmasSnowCap seed={review.id * 37 + 19} />}
             </div>
           ) : (
             <div className="flex aspect-[16/10] items-center justify-center bg-[var(--surface-soft)] text-sm text-[var(--muted)]">
@@ -137,19 +146,21 @@ function ReviewCard({
       ) : (
         <div className="pointer-events-none relative z-10 flex flex-col sm:flex-row">
           {review.heroImageUrl && (
-            <div className="shrink-0 overflow-hidden bg-[var(--surface-soft)] sm:w-40 md:w-48">
-              <img
-                src={
-                  review.heroImageUrl
-                }
-                alt={`${review.brand} ${review.model}`}
-                loading="lazy"
-                className="aspect-[16/9] h-full w-full object-cover transition duration-300 sm:aspect-square"
-                style={{
-                  objectPosition: `${review.heroPositionX}% ${review.heroPositionY}%`,
-                  transform: `scale(${review.heroZoom})`,
-                }}
-              />
+            <div className="shrink-0 relative sm:w-40 md:w-48">
+              <div className="h-full overflow-hidden rounded-t-3xl bg-[var(--surface-soft)] sm:rounded-tr-none sm:rounded-bl-3xl">
+                <img
+                  src={
+                    review.heroImageUrl
+                  }
+                  alt={`${review.brand} ${review.model}`}
+                  loading="lazy"
+                  className="aspect-[16/9] h-full w-full object-cover transition duration-300 sm:aspect-square"
+                  style={{
+                    objectPosition: `${review.heroPositionX}% ${review.heroPositionY}%`,
+                    transform: `scale(${review.heroZoom})`,
+                  }}
+                />
+              </div>
             </div>
           )}
 
@@ -232,6 +243,9 @@ function ReviewCard({
             </div>
           </div>
         </div>
+      )}
+      {variant !== "home" && showSnow && (
+        <ChristmasSnowCap seed={review.id * 37 + 19} wide />
       )}
     </article>
   )

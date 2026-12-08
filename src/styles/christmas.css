@@ -1,0 +1,127 @@
+/*
+ * ITGE Christmas theme
+ * Temporary seasonal styling.
+ */
+
+.christmas {
+  --accent: #b51236;
+  --accent-hover: #920e2c;
+  --accent-foreground: #ffffff;
+  --secondary-accent: #b59142;
+}
+
+.dark .christmas {
+  --accent: #e45b73;
+  --accent-hover: #ef7890;
+  --accent-foreground: #0d131d;
+  --secondary-accent: #c19745;
+}
+
+/* Falling snow */
+
+.christmas-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.christmas-snowflake {
+  position: absolute;
+  top: -12px;
+  left: var(--snow-left);
+
+  width: var(--snow-size);
+  height: var(--snow-size);
+
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: var(--snow-opacity);
+
+  box-shadow: 0 0 3px rgba(100, 130, 160, 0.35);
+
+  animation: christmas-snowfall
+    var(--snow-duration)
+    var(--snow-delay)
+    linear infinite;
+}
+
+.dark .christmas-snowflake {
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.25);
+}
+
+@keyframes christmas-snowfall {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+
+  25% {
+    transform: translate3d(
+      var(--snow-drift),
+      25vh,
+      0
+    );
+  }
+
+  50% {
+    transform: translate3d(0, 50vh, 0);
+  }
+
+  75% {
+    transform: translate3d(
+      var(--snow-drift),
+      75vh,
+      0
+    );
+  }
+
+  100% {
+    transform: translate3d(
+      0,
+      calc(100vh + 24px),
+      0
+    );
+  }
+}
+
+/* Less snow on smaller screens */
+
+@media (max-width: 640px) {
+  .christmas-snowflake:nth-child(n + 16) {
+    display: none;
+  }
+}
+
+/* Respect accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow {
+    display: none;
+  }
+}
+
+/* Settled snow on image cards */
+
+.christmas-snow-cap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 38px;
+  z-index: 2;
+
+  pointer-events: none;
+  user-select: none;
+  overflow: visible;
+
+  filter: drop-shadow(
+    0 2px 2px rgba(30, 50, 70, 0.22)
+  );
+}
+
+@media (max-width: 640px) {
+  .christmas-snow-cap {
+    height: 27px;
+  }
+}

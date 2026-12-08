@@ -9,11 +9,16 @@ function Footer() {
 
   const {
     halloweenMode,
+    christmasMode,
   } =
     useSeasonalTheme()
 
   const halloweenActive =
     halloweenMode &&
+    !location.pathname.startsWith("/admin")
+
+  const christmasActive =
+    christmasMode &&
     !location.pathname.startsWith("/admin")
 
   return (
@@ -35,13 +40,21 @@ function Footer() {
               ) : (
                 <>
                   <img
-                    src={`${import.meta.env.BASE_URL}branding/logo-primary-light.svg`}
+                    src={`${import.meta.env.BASE_URL}${
+                      christmasActive
+                        ? "christmas/Logo_stacked_light.png"
+                        : "branding/logo-primary-light.svg"
+                    }`}
                     alt="IEM Tour Group Europe"
                     className="h-28 w-auto dark:hidden"
                   />
 
                   <img
-                    src={`${import.meta.env.BASE_URL}branding/logo-primary-dark.svg`}
+                    src={`${import.meta.env.BASE_URL}${
+                      christmasActive
+                        ? "christmas/Logo_stacked_dark.png"
+                        : "branding/logo-primary-dark.svg"
+                    }`}
                     alt="IEM Tour Group Europe"
                     className="hidden h-28 w-auto dark:block"
                   />

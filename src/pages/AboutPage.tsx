@@ -11,6 +11,7 @@ function AboutPage() {
   
   const {
     halloweenMode,
+    christmasMode,
   } =
     useSeasonalTheme()
 
@@ -44,13 +45,13 @@ function AboutPage() {
               ) : (
                 <>
                   <img
-                    src={`${import.meta.env.BASE_URL}branding/logo-primary-light.svg`}
+                    src={`${import.meta.env.BASE_URL}${christmasMode ? "christmas/Logo_stacked_light.png" : "branding/logo-primary-light.svg"}`}
                     alt="IEM Tour Group Europe"
                     className="h-auto w-full dark:hidden"
                   />
 
                   <img
-                    src={`${import.meta.env.BASE_URL}branding/logo-primary-dark.svg`}
+                    src={`${import.meta.env.BASE_URL}${christmasMode ? "christmas/Logo_stacked_dark.png" : "branding/logo-primary-dark.svg"}`}
                     alt="IEM Tour Group Europe"
                     className="hidden h-auto w-full dark:block"
                   />

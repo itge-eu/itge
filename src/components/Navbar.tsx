@@ -64,11 +64,18 @@ function Navbar() {
 
   const {
     halloweenMode,
+    christmasMode,
   } =
     useSeasonalTheme()
 
   const halloweenActive =
     halloweenMode &&
+    !location.pathname.startsWith(
+      "/admin",
+    )
+
+  const christmasActive =
+    christmasMode &&
     !location.pathname.startsWith(
       "/admin",
     )
@@ -251,14 +258,14 @@ function Navbar() {
             <>
               <span className="flex items-center dark:hidden">
                 <img
-                  src={`${import.meta.env.BASE_URL}branding/icon-light.svg`}
+                  src={`${import.meta.env.BASE_URL}${christmasActive ? "christmas/Logo_square_light.png" : "branding/icon-light.svg"}`}
                   alt=""
                   aria-hidden="true"
                   className="h-11 w-auto sm:hidden"
                 />
 
                 <img
-                  src={`${import.meta.env.BASE_URL}branding/logo-compact-light.svg`}
+                  src={`${import.meta.env.BASE_URL}${christmasActive ? "christmas/Logo_wide_light.png" : "branding/logo-compact-light.svg"}`}
                   alt="IEM Tour Group Europe"
                   className="hidden h-14 w-auto sm:block"
                 />
@@ -266,14 +273,14 @@ function Navbar() {
 
               <span className="hidden items-center dark:flex">
                 <img
-                  src={`${import.meta.env.BASE_URL}branding/icon-dark.svg`}
+                  src={`${import.meta.env.BASE_URL}${christmasActive ? "christmas/Logo_square_dark.png" : "branding/icon-dark.svg"}`}
                   alt=""
                   aria-hidden="true"
                   className="h-11 w-auto sm:hidden"
                 />
 
                 <img
-                  src={`${import.meta.env.BASE_URL}branding/logo-compact-dark.svg`}
+                  src={`${import.meta.env.BASE_URL}${christmasActive ? "christmas/Logo_wide_dark.png" : "branding/logo-compact-dark.svg"}`}
                   alt="IEM Tour Group Europe"
                   className="hidden h-14 w-auto sm:block"
                 />

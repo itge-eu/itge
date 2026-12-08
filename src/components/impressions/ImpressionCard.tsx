@@ -1,3 +1,6 @@
+import { useSeasonalTheme } from "../../context/SeasonalThemeContext"
+import ChristmasSnowCap from "../seasonal/ChristmasSnowCap"
+
 import { Link } from "react-router"
 
 import type {
@@ -36,8 +39,11 @@ function ImpressionCard({
       ? "sm:w-32 md:w-36"
       : "sm:w-40 md:w-48"
 
+  const { christmasMode } = useSeasonalTheme()
+  const showSnow = christmasMode && Boolean(impression.heroImageUrl)
+
   return (
-    <article className="group relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition duration-200 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg focus-within:border-[var(--accent)]">
+    <article className={`group relative rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition duration-200 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg focus-within:border-[var(--accent)]${showSnow ? "" : " overflow-hidden"}`}>
       <Link
         to={impressionUrl}
         aria-label={`Read impression of ${impression.product.brand.name} ${impression.product.model} by ${impression.reviewer.name}`}
@@ -47,20 +53,22 @@ function ImpressionCard({
       <div className="pointer-events-none relative z-10 flex flex-col sm:flex-row">
         {impression.heroImageUrl && (
           <div
-            className={`shrink-0 overflow-hidden bg-[var(--surface-soft)] ${imageSize}`}
+            className={`shrink-0 relative ${imageSize}`}
           >
-            <img
-              src={
-                impression.heroImageUrl
-              }
-              alt={`${impression.product.brand.name} ${impression.product.model}`}
-              loading="lazy"
-              className="aspect-[16/9] h-full w-full object-cover transition duration-300 sm:aspect-square"
-              style={{
-                objectPosition: `${impression.heroPositionX}% ${impression.heroPositionY}%`,
-                  transform: `scale(${impression.heroZoom})`,
-              }}
-            />
+            <div className="h-full overflow-hidden rounded-t-3xl bg-[var(--surface-soft)] sm:rounded-tr-none sm:rounded-bl-3xl">
+              <img
+                src={
+                  impression.heroImageUrl
+                }
+                alt={`${impression.product.brand.name} ${impression.product.model}`}
+                loading="lazy"
+                className="aspect-[16/9] h-full w-full object-cover transition duration-300 sm:aspect-square"
+                style={{
+                  objectPosition: `${impression.heroPositionX}% ${impression.heroPositionY}%`,
+                    transform: `scale(${impression.heroZoom})`,
+                }}
+              />
+            </div>
           </div>
         )}
 
@@ -139,6 +147,9 @@ function ImpressionCard({
           </div>
         </div>
       </div>
+      {showSnow && (
+        <ChristmasSnowCap seed={impression.id * 37 + 53} wide />
+      )}
     </article>
   )
 }

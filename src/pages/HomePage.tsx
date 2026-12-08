@@ -1,3 +1,6 @@
+import { useSeasonalTheme } from "../context/SeasonalThemeContext"
+import ChristmasSnowCap from "../components/seasonal/ChristmasSnowCap"
+
 import {
   useEffect,
   useState,
@@ -24,6 +27,8 @@ import LatestCoverageCarousel, {
   buildLatestCoverageItems,
   type LatestCoverageItem,
 } from "../components/home/LatestCoverageCarousel"
+
+import TakePartSection from "../components/home/TakePartSection"
 
 function HomePage() {
   const [
@@ -423,6 +428,7 @@ function HomePage() {
           )}
         </section>
 
+        <TakePartSection />
       </main>
     </div>
   )
@@ -435,49 +441,56 @@ function FeaturedGearTile({
   product: ProductDirectoryItem
   active: boolean
 }) {
+  const { christmasMode } = useSeasonalTheme()
+  const showSnow = christmasMode && product.heroImageUrl
+  const snowSeed = [0, 1, 4][product.id % 3] ?? 0
+
   return (
     <Link
       to={`/gear/${product.slug}`}
-      className={`group relative aspect-[4/3] overflow-hidden rounded-2xl border bg-[var(--surface)] transition-all duration-700 sm:rounded-3xl ${
+      className={`group relative aspect-[4/3] rounded-2xl border bg-[var(--surface)] transition-all duration-700 sm:rounded-3xl ${
         active
           ? "scale-[1.025] border-[var(--accent)] shadow-lg"
           : "border-[var(--border)]"
       } hover:-translate-y-0.5 hover:border-[var(--accent)]`}
     >
-      {product.heroImageUrl ? (
-        <img
-          src={
-            product.heroImageUrl
-          }
-          alt={`${product.brand.name} ${product.model}`}
-          loading="lazy"
-          className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 group-hover:scale-[1.035] ${
+      <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
+        {product.heroImageUrl ? (
+          <img
+            src={
+              product.heroImageUrl
+            }
+            alt={`${product.brand.name} ${product.model}`}
+            loading="lazy"
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 group-hover:scale-[1.035] ${
+              active
+                ? "scale-[1.035] brightness-110"
+                : "scale-100 brightness-95"
+            }`}
+          />
+        ) : (
+          <div className="absolute inset-0 bg-[var(--surface-soft)]" />
+        )}
+
+        <div
+          className={`absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 via-45% to-transparent transition-opacity duration-700 ${
             active
-              ? "scale-[1.035] brightness-110"
-              : "scale-100 brightness-95"
+              ? "opacity-90"
+              : "opacity-100"
           }`}
         />
-      ) : (
-        <div className="absolute inset-0 bg-[var(--surface-soft)]" />
-      )}
 
-      <div
-        className={`absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 via-45% to-transparent transition-opacity duration-700 ${
-          active
-            ? "opacity-90"
-            : "opacity-100"
-        }`}
-      />
+        <div className="relative flex h-full flex-col justify-end p-3 text-white sm:p-5">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75 sm:text-xs">
+            {product.brand.name}
+          </p>
 
-      <div className="relative flex h-full flex-col justify-end p-3 text-white sm:p-5">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75 sm:text-xs">
-          {product.brand.name}
-        </p>
-
-        <h3 className="mt-1 line-clamp-2 text-base font-semibold leading-tight sm:text-xl">
-          {product.model}
-        </h3>
+          <h3 className="mt-1 line-clamp-2 text-base font-semibold leading-tight sm:text-xl">
+            {product.model}
+          </h3>
+        </div>
       </div>
+      {showSnow && <ChristmasSnowCap seed={snowSeed} />}
     </Link>
   )
 }

@@ -21,6 +21,8 @@ import {
   useSeasonalTheme,
 } from "../../context/SeasonalThemeContext"
 
+import ChristmasSnowCap from "../seasonal/ChristmasSnowCap"
+
 export type LatestCoverageItem =
   | {
       type: "review"
@@ -59,6 +61,7 @@ function LatestCoverageCarousel({
 }: LatestCoverageCarouselProps) {
     const {
     halloweenMode,
+    christmasMode,
   } =
     useSeasonalTheme()
 
@@ -404,7 +407,9 @@ function LatestCoverageCarousel({
       >
         <div
           ref={scrollRef}
-          className="flex gap-4 overflow-x-hidden px-4 sm:gap-5"
+          className={`flex gap-4 overflow-x-hidden px-4 sm:gap-5${
+            christmasMode ? " pt-2" : ""
+          }`}
         >
           {repeatedItems.map(
             (
@@ -420,6 +425,9 @@ function LatestCoverageCarousel({
                 }
                 halloween={
                   halloweenMode
+                }
+                christmas={
+                  christmasMode
                 }
               />
             ),
@@ -464,10 +472,12 @@ function CoverageTile({
   item,
   duplicate,
   halloween,
+  christmas,
 }: {
   item: LatestCoverageItem
   duplicate: boolean
   halloween: boolean
+  christmas: boolean
 }) {
   const url =
     item.type === "review"
@@ -495,68 +505,79 @@ function CoverageTile({
           ? -1
           : undefined
       }
-      className="group relative block aspect-[4/3] w-[72vw] max-w-[340px] shrink-0 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] sm:w-[300px] lg:w-[320px]"
+      className="group relative block aspect-[4/3] w-[72vw] max-w-[340px] shrink-0 rounded-3xl border border-[var(--border)] bg-[var(--surface)] sm:w-[300px] lg:w-[320px]"
     >
-      <img
-        src={
-          item.heroImageUrl
-        }
-        alt={`${item.brand} ${item.model}`}
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
-      />
-
-      {dripVariant !== null && (
-        <HalloweenDrips
-          variant={
-            dripVariant
+      <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
+        <img
+          src={
+            item.heroImageUrl
           }
+          alt={`${item.brand} ${item.model}`}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
         />
-      )}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
+        {dripVariant !== null && (
+          <HalloweenDrips
+            variant={
+              dripVariant
+            }
+          />
+        )}
 
-      <div className="relative flex h-full flex-col p-5 text-white">
-        <div>
-          <span className="rounded-full border border-white/25 bg-black/30 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-sm">
-            {item.type ===
-            "review"
-              ? "Review"
-              : "Impression"}
-          </span>
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
 
-        <div className="mt-auto">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
-            {item.brand}
-          </p>
-
-          <h3 className="mt-1 text-2xl font-semibold leading-tight">
-            {item.model}
-          </h3>
-
-          <div className="mt-3 flex items-center justify-between gap-4 text-xs text-white/75">
-            <span>
+        <div className="relative flex h-full flex-col p-5 text-white">
+          <div>
+            <span className="rounded-full border border-white/25 bg-black/30 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-sm">
               {item.type ===
               "review"
-                ? `Reviewed by ${item.member}`
-                : `Impression by ${item.member}`}
+                ? "Review"
+                : "Impression"}
             </span>
+          </div>
 
-            {item.type ===
-              "review" && (
-              <span className="shrink-0 rounded-full border border-white/25 bg-black/20 px-2 py-1 font-semibold text-white">
-                <span className="text-[var(--accent)]">
-                  ★
-                </span>{" "}
-                {item.rating.toFixed(
-                  1,
-                )}
+          <div className="mt-auto">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
+              {item.brand}
+            </p>
+
+            <h3 className="mt-1 text-2xl font-semibold leading-tight">
+              {item.model}
+            </h3>
+
+            <div className="mt-3 flex items-center justify-between gap-4 text-xs text-white/75">
+              <span>
+                {item.type ===
+                "review"
+                  ? `Reviewed by ${item.member}`
+                  : `Impression by ${item.member}`}
               </span>
-            )}
+
+              {item.type ===
+                "review" && (
+                <span className="shrink-0 rounded-full border border-white/25 bg-black/20 px-2 py-1 font-semibold text-white">
+                  <span className="text-[var(--accent)]">
+                    ★
+                  </span>{" "}
+                  {item.rating.toFixed(
+                    1,
+                  )}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </div>
+
+      {christmas && (
+        <ChristmasSnowCap
+          seed={
+            item.id * 37 +
+            (item.type === "review" ? 19 : 53)
+          }
+        />
+      )}
     </Link>
   )
 }

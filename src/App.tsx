@@ -12,6 +12,8 @@ import {
 
 import Layout from "./components/Layout"
 
+import ChristmasSnow from "./components/seasonal/ChristmasSnow"
+
 import RequireAdmin from "./components/admin/RequireAdmin"
 
 import AdminLoginPage from "./pages/AdminLoginPage"
@@ -53,6 +55,7 @@ import {
 } from "./lib/siteSettings"
 
 import "./styles/halloween.css"
+import "./styles/christmas.css"
 
 import {
   SeasonalThemeProvider,
@@ -66,7 +69,7 @@ function App() {
     seasonalTheme,
     setSeasonalTheme,
   ] =
-    useState<"none" | "halloween">(
+    useState<"none" | "halloween" | "christmas">(
       "none",
     )
 
@@ -97,6 +100,12 @@ function App() {
     !location.pathname.startsWith(
       "/admin",
     )
+  
+  const christmasActive =
+    seasonalTheme === "christmas" &&
+    !location.pathname.startsWith(
+      "/admin",
+    )
 
   return (
     <SeasonalThemeProvider
@@ -106,9 +115,14 @@ function App() {
         className={
           halloweenActive
             ? "halloween"
-            : undefined
+            : christmasActive
+              ? "christmas"
+              : undefined
         }
       >
+
+      {christmasActive && <ChristmasSnow />}
+      
       <Routes>
         <Route element={<Layout />}>
           <Route

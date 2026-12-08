@@ -1,3 +1,6 @@
+import { useSeasonalTheme } from "../../context/SeasonalThemeContext"
+import ChristmasSnowCap from "../seasonal/ChristmasSnowCap"
+
 import { Link } from "react-router"
 
 import {
@@ -26,13 +29,16 @@ function ProductCard({
     product.contributorCount ??
     product.reviewerCount
 
+  const { christmasMode } = useSeasonalTheme()
+  const showSnow = christmasMode && Boolean(product.heroImageUrl)
+
   return (
-    <article className="group overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition hover:-translate-y-1 hover:border-[var(--accent)]">
-      <div className="relative aspect-[4/3] overflow-hidden bg-[var(--surface-soft)]">
+    <article className={`group relative rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition hover:-translate-y-1 hover:border-[var(--accent)]${showSnow ? "" : " overflow-hidden"}`}>
+      <div className="relative aspect-[4/3] rounded-t-3xl bg-[var(--surface-soft)]">
         <Link
           to={productUrl}
           aria-label={`View ${product.brand.name} ${product.model}`}
-          className="absolute inset-0"
+          className="absolute inset-0 overflow-hidden rounded-t-3xl"
         >
           {product.heroImageUrl ? (
             <img
@@ -57,6 +63,7 @@ function ProductCard({
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
           )}
         </Link>
+        {showSnow && <ChristmasSnowCap seed={product.id * 37 + 19} />}
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-5">
           <span className="rounded-full border border-white/25 bg-black/45 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">

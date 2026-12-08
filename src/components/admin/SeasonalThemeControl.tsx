@@ -54,42 +54,22 @@ function SeasonalThemeControl() {
     }
   }, [])
 
-  async function handleToggle() {
-    if (saving) {
-      return
+  async function handleThemeChange(nextTheme: SeasonalTheme) {
+    if (saving || nextTheme === theme) return
+
+      setSaving(true)
+      setError(null)
+
+      try {
+        await setSeasonalTheme(nextTheme)
+        setTheme(nextTheme)
+      } catch (err) {
+        console.error("Failed to update seasonal theme:", err)
+        setError("Could not update seasonal theme.")
+      } finally {
+        setSaving(false)
+      }
     }
-
-    const nextTheme:
-      SeasonalTheme =
-      theme === "halloween"
-        ? "none"
-        : "halloween"
-
-    setSaving(true)
-    setError(null)
-
-    try {
-      await setSeasonalTheme(
-        nextTheme,
-      )
-
-      setTheme(nextTheme)
-    } catch (err) {
-      console.error(
-        "Failed to update seasonal theme:",
-        err,
-      )
-
-      setError(
-        "Could not update Halloween mode.",
-      )
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  const enabled =
-    theme === "halloween"
 
   return (
     <section className="mt-12">
@@ -98,54 +78,44 @@ function SeasonalThemeControl() {
       </h2>
 
       <div className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-6">
-          <div>
-            <h3 className="text-xl font-semibold">
-              🎃 Halloween mode
-            </h3>
+        <h3 className="text-xl font-semibold">
+          Seasonal theme
+        </h3>
 
-            <p className="mt-2 max-w-2xl leading-7 text-[var(--muted)]">
-              Enables the Halloween homepage,
-              logo and seasonal styling across
-              the public ITGE website.
-            </p>
+        <p className="mt-2 text-[var(--muted)]">
+          Choose the seasonal appearance of the public ITGE website.
+        </p>
 
-            {!loading && (
-              <p className="mt-3 text-sm font-semibold text-[var(--accent)]">
-                Currently{" "}
-                {enabled
-                  ? "ON"
-                  : "OFF"}
-              </p>
-            )}
-
-            {error && (
-              <p className="mt-3 text-sm text-red-500">
-                {error}
-              </p>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              void handleToggle()
-            }
-            disabled={
-              loading ||
-              saving
-            }
-            className="rounded-xl border border-[var(--border)] px-5 py-3 font-semibold transition hover:border-[var(--accent)] hover:bg-[var(--background)] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {loading
-              ? "Loading…"
-              : saving
-                ? "Saving…"
-                : enabled
-                  ? "Turn off"
-                  : "Turn on"}
-          </button>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {([
+            ["none", "Default ITGE"],
+            ["halloween", "🎃 Halloween"],
+            ["christmas", "🎄 Christmas"],
+          ] as const).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={theme === value}
+              disabled={loading || saving}
+              onClick={() => void handleThemeChange(value)}
+              className={`rounded-xl border px-5 py-3 font-semibold transition disabled:opacity-50 ${
+                theme === value
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
+                  : "border-[var(--border)] hover:border-[var(--accent)]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
+
+        {loading && <p className="mt-3">Loading…</p>}
+        {saving && <p className="mt-3">Saving…</p>}
+        {error && (
+          <p className="mt-3 text-sm text-red-500">
+            {error}
+          </p>
+        )}
       </div>
     </section>
   )

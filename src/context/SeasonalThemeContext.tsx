@@ -10,12 +10,14 @@ import type {
 type SeasonalThemeContextValue = {
   seasonalTheme: SeasonalTheme
   halloweenMode: boolean
+  christmasMode: boolean
 }
 
 const SeasonalThemeContext =
   createContext<SeasonalThemeContextValue>({
     seasonalTheme: "none",
     halloweenMode: false,
+    christmasMode: false,
   })
 
 export function SeasonalThemeProvider({
@@ -31,6 +33,8 @@ export function SeasonalThemeProvider({
         seasonalTheme,
         halloweenMode:
           seasonalTheme === "halloween",
+        christmasMode:
+          seasonalTheme === "christmas",
       }}
     >
       {children}
