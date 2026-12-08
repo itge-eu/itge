@@ -80,20 +80,21 @@ function Navbar() {
       "/admin",
     )
 
+  const forceDark = halloweenActive || christmasActive
+
   useEffect(() => {
     const root =
       document.documentElement
 
     const isDark =
-      halloweenActive ||
-      theme === "dark"
+      forceDark || theme === "dark"
 
     root.classList.toggle(
       "dark",
       isDark,
     )
 
-    if (!halloweenActive) {
+    if (!forceDark) {
       localStorage.setItem(
         "itge-theme",
         theme,
@@ -101,7 +102,7 @@ function Navbar() {
     }
   }, [
     theme,
-    halloweenActive,
+    forceDark,
   ])
 
   useEffect(() => {
@@ -450,7 +451,7 @@ function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          {!halloweenActive && (
+          {!forceDark && (
             <button
               type="button"
               onClick={
@@ -652,6 +653,32 @@ function Navbar() {
             </div>
           </div>
         </nav>
+      )}
+      {christmasActive && (
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-full z-0 h-3 w-full drop-shadow-sm sm:h-5"
+          viewBox="0 0 1440 24"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="#f8fbff"
+            d="
+              M0 0 H1440 V8
+              C1400 8 1386 14 1358 14 S1320 6 1284 7
+              S1235 18 1201 18 S1164 8 1137 8
+              S1102 12 1077 12 S1040 5 1011 5
+              S967 13 942 13 S908 8 885 8
+              S845 21 815 21 S779 7 752 7
+              S717 11 693 11 S664 6 639 6
+              S594 16 562 16 S525 8 496 8
+              S458 12 437 12 S401 5 369 5
+              S333 10 306 10 S261 17 234 17
+              S191 7 164 7 S130 11 111 11
+              S79 6 60 6 S23 10 0 9 Z
+            "
+          />
+        </svg>
       )}
     </header>
   )
